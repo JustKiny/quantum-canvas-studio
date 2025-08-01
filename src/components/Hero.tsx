@@ -12,8 +12,15 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background with overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-background/90 to-secondary/20"></div>
+      {/* Background image with overlay */}
+      <div className="absolute inset-0">
+        <img 
+          src="/lovable-uploads/e533d2b5-4079-4a2b-941e-2a42977e4056.png" 
+          alt="Innovation Background" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-background/60"></div>
+      </div>
       
       {/* Floating elements */}
       <div className="absolute top-20 left-10 w-20 h-20 rounded-full bg-neon-primary/20 animate-float"></div>
@@ -30,17 +37,19 @@ const Hero = () => {
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-            Accelerating digital and renewable solutions for inclusive growth through 
-            disruptive socio-technological innovations
+            Accelerating digital and renewable solutions for inclusive growth
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
             <Button 
               size="lg" 
               className="gradient-primary hover-glow text-lg px-8 py-6"
+              asChild
             >
-              Explore Our Work
-              <ArrowRight className="ml-2 w-5 h-5" />
+              <a href="#work">
+                Explore Our Work
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </a>
             </Button>
             <Button 
               variant="outline" 

@@ -1,245 +1,187 @@
-import { useState } from "react";
-import { Card } from "@/components/ui/card";
+import { useState, useEffect } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { 
-  Zap, 
-  Droplets, 
-  Sprout, 
-  GraduationCap, 
-  Download,
-  PlayCircle,
-  ExternalLink,
-  Users
-} from "lucide-react";
+import { Zap, Lightbulb, FlaskConical, Cog, Users, Target, TrendingUp } from "lucide-react";
 
 const OurWork = () => {
-  const workCategories = [
-    {
-      id: "renewable",
-      title: "Renewable Energy",
-      icon: Zap,
-      projects: [
-        {
-          title: "Mini Hydro Systems",
-          description: "Community-owned micro-hydroelectric power generation",
-          impact: "15+ communities powered",
-          image: "🔋"
-        },
-        {
-          title: "Portable Irrigation Kits",
-          description: "Solar-powered irrigation for smallholder farmers",
-          impact: "500+ farmers reached",
-          image: "💧"
-        },
-        {
-          title: "CapEx-as-a-Service",
-          description: "Innovative financing model for renewable infrastructure",
-          impact: "$2M+ in projects funded",
-          image: "💰"
+  const [activeTab, setActiveTab] = useState("renewable-energy");
+
+  useEffect(() => {
+    const handleTabSelection = (event: CustomEvent) => {
+      setActiveTab(event.detail);
+    };
+
+    window.addEventListener('selectWorkTab', handleTabSelection as EventListener);
+    
+    return () => {
+      window.removeEventListener('selectWorkTab', handleTabSelection as EventListener);
+    };
+  }, []);
+
+  const renewableEnergyContent = {
+    sections: [
+      {
+        title: "Proof of concepts (POC) & Evidence generation",
+        icon: FlaskConical,
+        subtitle: "Design and conduct POCs on:",
+        items: [
+          "Small scale community run mini hydro's providing power for irrigation water pumping",
+          "Portable renewable energy-based irrigation water pumping packs", 
+          "Irrigation water pumping as service for small scale farmers",
+          "CapEx-as-a-Service (CaaS) for irrigation water pumping for small scale farmers",
+          "Scaling of Decentralized Renewable Energy (DRE) innovations in rural communities",
+          "Develop business models of scaling proven viable innovative options"
+        ]
+      },
+      {
+        title: "Contribute to evidence on:",
+        icon: Target,
+        items: [
+          "The viability and effectiveness of various innovative business solutions across agricultural value chains.",
+          "The social-economic benefits of adopting innovative technologies including improvements in income, productivity, and quality of life.",
+          "The benefits of capacity-building and matchmaking support in facilitating the integration of innovative technologies in agricultural value chains."
+        ]
+      },
+      {
+        title: "Innovation in Renewable Energy in Small scale irrigation water pumping",
+        icon: Zap,
+        items: [
+          "Productive Use of Renewable (PURE) Technologies in Agricultural Value Chains",
+          "Mobilize resources to support scaling of innovative business models that incorporate PURE technologies.",
+          "Scale innovative business models including CapEx-as-a-Service (CaaS), Irrigation as a service (IaaS) and lease to own models for small holder agriculture"
+        ],
+        subSection: {
+          title: "Enhance capacity and foster strategic linkages:",
+          items: [
+            "By strengthening the abilities of cooperatives, farmer producer organizations, self-help groups, and women's groups – to integrate PURE technologies to improve their agronomy practices",
+            "Encourage collaborations with other stakeholders to create a supportive ecosystem for the adoption and sustainability of PURE technologies."
+          ]
         }
-      ]
-    },
-    {
-      id: "agriculture",
-      title: "Innovation in Agriculture",
-      icon: Sprout,
-      projects: [
-        {
-          title: "Smart Farming Solutions",
-          description: "IoT-enabled precision agriculture systems",
-          impact: "200% yield increase",
-          image: "🌱"
-        },
-        {
-          title: "Climate-Resilient Crops",
-          description: "Drought-resistant seed varieties development",
-          impact: "25+ varieties developed",
-          image: "🌾"
-        },
-        {
-          title: "Market Linkage Platform",
-          description: "Digital marketplace connecting farmers to buyers",
-          impact: "1000+ farmers connected",
-          image: "📱"
-        }
-      ]
-    },
-    {
-      id: "capacity",
-      title: "Capacity Building",
-      icon: GraduationCap,
-      projects: [
-        {
-          title: "Youth Innovation Program",
-          description: "Training young entrepreneurs in clean technology",
-          impact: "500+ youth trained",
-          image: "🎓"
-        },
-        {
-          title: "Women's Leadership Initiative",
-          description: "Empowering women in renewable energy sector",
-          impact: "300+ women certified",
-          image: "👩‍💼"
-        },
-        {
-          title: "Technical Skills Development",
-          description: "Hands-on training in renewable energy systems",
-          impact: "150+ technicians certified",
-          image: "🔧"
-        }
-      ]
-    },
-    {
-      id: "evidence",
-      title: "Proof of Concept",
-      icon: Users,
-      projects: [
-        {
-          title: "Impact Measurement Framework",
-          description: "Standardized metrics for social enterprise evaluation",
-          impact: "50+ organizations using",
-          image: "📊"
-        },
-        {
-          title: "Pilot Testing Program",
-          description: "Rigorous testing of innovative solutions",
-          impact: "30+ pilots completed",
-          image: "🧪"
-        },
-        {
-          title: "Evidence Generation",
-          description: "Research and documentation of best practices",
-          impact: "15+ reports published",
-          image: "📝"
-        }
-      ]
-    }
-  ];
+      },
+      {
+        title: "Decentralized Renewable Energy (DRE) innovations in rural communities",
+        icon: Cog,
+        items: [
+          "Development of mini hydro-based power generation plants (<1MW) as off grid sources for portable power (power on wheels) to health facilities, schools, community lighting and irrigation",
+          "Development youth and women operated cost effective power on wheels solutions for health facilities, schools, community lighting and irrigation",
+          "Initiate partnerships to train local youths to undertake low skill electrical work to support power on wheels solutions in the rural areas"
+        ]
+      }
+    ]
+  };
+
+  const consultingContent = {
+    sections: [
+      {
+        title: "Innovations and digital transformation evaluations for Country Strategies",
+        icon: Lightbulb,
+        items: [
+          "Country Programs Evaluation (CPEs) and Thematic Evaluations (TEs) for the UN, Governments and international agencies on Innovations and digital transformations",
+          "Strategic and technical advisory on innovations and digital transformation",
+          "Strategic and technical advisory services at pre-planning, planning and execution phase of innovations and digital transformation",
+          "Development of innovations and digital transformation operational plans",
+          "Development of innovations and digital transformation operational plans that align to the organization's strategic perspectives, resource capacity and changes in the market"
+        ]
+      }
+    ]
+  };
 
   return (
-    <section id="our-work" className="py-20 relative">
+    <section id="work" className="py-20 relative">
       <div className="container mx-auto px-4">
         {/* Section header */}
         <div className="text-center mb-16">
-          <Badge className="mb-4 text-neon-primary border-neon-primary/30">Our Work</Badge>
+          <Badge className="mb-4 text-neon-accent border-neon-accent/30">Our Work</Badge>
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            <span className="text-neon-primary">Transformative</span>
-            <br />
-            <span className="gradient-primary bg-clip-text text-transparent">Projects</span>
+            Our <span className="text-neon-accent">Focus Areas</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Discover how we're turning innovative ideas into real-world solutions 
-            that create lasting impact across communities and sectors.
-          </p>
         </div>
 
-        {/* Work categories */}
-        <Tabs defaultValue="renewable" className="max-w-7xl mx-auto">
-          <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 glass-effect p-2 h-auto mb-8">
-            {workCategories.map((category) => (
-              <TabsTrigger 
-                key={category.id} 
-                value={category.id}
-                className="flex flex-col items-center p-4 data-[state=active]:bg-neon-primary/20 data-[state=active]:text-neon-primary"
-              >
-                <category.icon className="w-6 h-6 mb-2" />
-                <span className="text-sm font-medium text-center">{category.title}</span>
-              </TabsTrigger>
-            ))}
+        {/* Work Categories */}
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="grid w-full grid-cols-2 mb-8">
+            <TabsTrigger value="renewable-energy" className="text-sm">
+              Renewable Energy Technologies
+            </TabsTrigger>
+            <TabsTrigger value="consulting" className="text-sm">
+              Digital Transformation Consulting
+            </TabsTrigger>
           </TabsList>
 
-          {workCategories.map((category) => (
-            <TabsContent key={category.id} value={category.id}>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {category.projects.map((project, index) => (
-                  <Card 
-                    key={index} 
-                    className="glass-effect hover-glow p-6 group cursor-pointer overflow-hidden relative"
-                  >
-                    <div className="text-4xl mb-4">{project.image}</div>
-                    <h3 className="text-xl font-semibold mb-3 group-hover:text-neon-primary transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-muted-foreground mb-4 text-sm">
-                      {project.description}
-                    </p>
-                    <div className="flex items-center justify-between">
-                      <Badge variant="secondary" className="text-neon-secondary border-neon-secondary/30">
-                        {project.impact}
-                      </Badge>
-                      <div className="flex space-x-2">
-                        <Button size="sm" variant="ghost" className="hover:text-neon-primary">
-                          <PlayCircle className="w-4 h-4" />
-                        </Button>
-                        <Button size="sm" variant="ghost" className="hover:text-neon-primary">
-                          <ExternalLink className="w-4 h-4" />
-                        </Button>
+          <TabsContent value="renewable-energy" className="space-y-8">
+            <div className="space-y-8">
+              {renewableEnergyContent.sections.map((section, index) => (
+                <Card key={index} className="glass-effect hover-glow">
+                  <CardHeader>
+                    <div className="flex items-center space-x-4">
+                      <div className="p-3 rounded-lg bg-neon-primary/20">
+                        <section.icon className="w-6 h-6 text-neon-primary" />
                       </div>
+                      <CardTitle className="text-neon-primary">{section.title}</CardTitle>
                     </div>
+                    {section.subtitle && (
+                      <CardDescription className="text-lg font-medium text-foreground ml-16">
+                        {section.subtitle}
+                      </CardDescription>
+                    )}
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <ul className="space-y-3">
+                      {section.items.map((item, itemIndex) => (
+                        <li key={itemIndex} className="flex items-start space-x-3">
+                          <div className="w-2 h-2 rounded-full bg-neon-primary mt-2 flex-shrink-0"></div>
+                          <span className="text-muted-foreground">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                     
-                    {/* Hover effect overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-neon-primary/5 to-neon-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-                  </Card>
-                ))}
-              </div>
+                    {section.subSection && (
+                      <div className="mt-6 p-4 bg-neon-primary/5 rounded-lg border border-neon-primary/20">
+                        <h4 className="font-semibold text-neon-primary mb-3">{section.subSection.title}</h4>
+                        <ul className="space-y-2">
+                          {section.subSection.items.map((item, itemIndex) => (
+                            <li key={itemIndex} className="flex items-start space-x-3">
+                              <div className="w-2 h-2 rounded-full bg-neon-secondary mt-2 flex-shrink-0"></div>
+                              <span className="text-muted-foreground text-sm">{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
 
-              {/* Category-specific CTA */}
-              <div className="text-center mt-8">
-                <Button variant="outline" className="glass-effect hover-glow">
-                  <Download className="w-4 h-4 mr-2" />
-                  Download {category.title} Report
-                </Button>
-              </div>
-            </TabsContent>
-          ))}
+          <TabsContent value="consulting" className="space-y-8">
+            <div className="space-y-8">
+              {consultingContent.sections.map((section, index) => (
+                <Card key={index} className="glass-effect hover-glow">
+                  <CardHeader>
+                    <div className="flex items-center space-x-4">
+                      <div className="p-3 rounded-lg bg-neon-secondary/20">
+                        <section.icon className="w-6 h-6 text-neon-secondary" />
+                      </div>
+                      <CardTitle className="text-neon-secondary">{section.title}</CardTitle>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-3">
+                      {section.items.map((item, itemIndex) => (
+                        <li key={itemIndex} className="flex items-start space-x-3">
+                          <div className="w-2 h-2 rounded-full bg-neon-secondary mt-2 flex-shrink-0"></div>
+                          <span className="text-muted-foreground">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
         </Tabs>
-
-        {/* Partners section */}
-        <div className="mt-20">
-          <h3 className="text-3xl font-bold text-center mb-12">Our Partners</h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
-            {[
-              "UN Women", "UNDP", "World Bank", "USAID", "GIZ", "Oxfam",
-              "Care International", "Plan International", "Save the Children", 
-              "WFP", "UNICEF", "FAO"
-            ].map((partner, index) => (
-              <div 
-                key={index} 
-                className="glass-effect p-4 rounded-lg hover-glow flex items-center justify-center h-20 group cursor-pointer"
-              >
-                <span className="text-sm font-medium text-center group-hover:text-neon-primary transition-colors">
-                  {partner}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Impact timeline */}
-        <div className="mt-20 glass-effect p-8 rounded-2xl">
-          <h3 className="text-3xl font-bold text-center mb-12">Impact Timeline</h3>
-          <div className="space-y-8">
-            {[
-              { year: "2024", milestone: "Reached 50,000+ people with renewable energy solutions" },
-              { year: "2023", milestone: "Launched 75+ innovation projects across 15 countries" },
-              { year: "2022", milestone: "Established strategic partnerships with 40+ organizations" },
-              { year: "2021", milestone: "Founded ALTINNOVA with mission to transform communities" }
-            ].map((item, index) => (
-              <div key={index} className="flex items-center space-x-6 group">
-                <div className="w-20 h-20 rounded-full gradient-primary flex items-center justify-center font-bold text-lg group-hover:scale-110 transition-transform duration-300">
-                  {item.year}
-                </div>
-                <div className="flex-1">
-                  <p className="text-lg group-hover:text-neon-primary transition-colors">
-                    {item.milestone}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

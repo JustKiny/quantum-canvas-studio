@@ -19,10 +19,9 @@ const Navigation = () => {
 
   const navItems = [
     { name: "Who We Are", href: "#who-we-are" },
-    { name: "Our Approach", href: "#our-approach" },
-    { name: "Our Work", href: "#our-work" },
-    { name: "Consulting", href: "#consulting" },
-    { name: "Contact", href: "/contact" },
+    { name: "Our Approach", href: "#approach" },
+    { name: "Our Work", href: "#work" },
+    { name: "Contact", href: "#contact" },
   ];
 
   return (
@@ -34,11 +33,12 @@ const Navigation = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 hover-glow">
-            <div className="w-10 h-10 rounded-lg gradient-primary flex items-center justify-center font-bold text-xl text-primary-foreground">
-              A
-            </div>
-            <span className="text-xl font-bold text-neon-primary">ALTINNOVA</span>
+          <Link to="/" className="flex items-center space-x-3 hover-glow">
+            <img 
+              src="/lovable-uploads/12a949cc-1bd9-4e63-bdb5-ba986b564cee.png" 
+              alt="ALTINNOVA Logo" 
+              className="h-10 w-auto"
+            />
           </Link>
 
           {/* Desktop Navigation */}

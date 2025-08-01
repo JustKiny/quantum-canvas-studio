@@ -3,7 +3,7 @@ import Hero from "@/components/Hero";
 import WhoWeAre from "@/components/WhoWeAre";
 import OurApproach from "@/components/OurApproach";
 import OurWork from "@/components/OurWork";
-import Consulting from "@/components/Consulting";
+import Contact from "@/components/Contact";
 
 const Index = () => {
   return (
@@ -13,7 +13,7 @@ const Index = () => {
       <WhoWeAre />
       <OurApproach />
       <OurWork />
-      <Consulting />
+      <Contact />
     </div>
   );
 };

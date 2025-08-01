@@ -37,7 +37,7 @@ const Navigation = () => {
             <img 
               src="/lovable-uploads/12a949cc-1bd9-4e63-bdb5-ba986b564cee.png" 
               alt="ALTINNOVA Logo" 
-              className="h-8 w-auto"
+              className="h-6 w-auto"
             />
           </Link>
 
